@@ -6,7 +6,6 @@ int main()
 	char inputName[250];
 	char outputName[250];
 
-
 	std::cout << "\nInput filename: ";
 	std::cin.getline(inputName, 250);
 

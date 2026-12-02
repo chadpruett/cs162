@@ -1,0 +1,6 @@
+******************* Companion Reflection Questions *************************
+
+I decided to revisit my Assignment 2 image class. The goal is to make
+Image::load() preserve the current image if a replacement file fails to
+load. I want the data to change only after the new image has been read
+successfully. 

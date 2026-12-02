@@ -1,4 +1,4 @@
-**FINAL SUBMISSION IS LABELLED **
+**FINAL SUBMISSION IS LABELLED a03 **
 
 ## Compilation
 This program was written and tested using g++ in Ubuntu/WSL.
@@ -7,7 +7,8 @@ to compile:
 
 ```bash
 
-g++ -Wall -Wextra -std=c++17
+g++ -std=c++17 -Wall -Wextra main.cpp StopList.cpp -o shuttle
+./shuttle
 
 ## Overview
 // OVERVIEW: A ghost train needs its carriages rearranged. A travelling circus
@@ -20,8 +21,8 @@ linked list to manage it.
 *List is based on a book I am writing. Figured it would be cool to utilize
 the world I am creating for this*
 
-Choosen List:
-Arrival Platform - Travellers disembark beneathe the pale light of Arcadia
+Default Itinerary:
+Arrival Platform - Travelers arrive beneathe the pale light of Arcadia's moon.
 Outer Space Hotel - The concierge greets travelers in the lobby
 Tabloid Lounge - A forgotten lounge singer performs for the guests
 Echo Balcony - Visitors can watch distant planets through an aging telescope

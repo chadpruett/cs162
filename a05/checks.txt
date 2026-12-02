@@ -1,0 +1,12 @@
+// Check 1:
+// Objective: Load a valid image, then try a file with inavlid dimensions.
+// Result: 
+
+// Check 2:
+// Objective: Load a valid image, then try a file with a valid header but 
+              missing pixel data.
+// Result:
+
+// Check 3:
+// Objective: Load two valid images of different sizes into the same object
+// Result:  
