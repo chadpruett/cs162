@@ -11,7 +11,7 @@ int main()
 
 	Image image;
 
-	if (!image.load(inputName))
+	if (!image.load("valid_test.pbm"))
 	{
 		return 1;
 	}

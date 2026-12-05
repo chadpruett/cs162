@@ -40,13 +40,17 @@ bool Image::load(const char file[])
 		return false;
 	}
 
-	if (!(inputFile >> width >> height) ||
-	width < 1 || width > 1024 ||
-	height < 1 || height > 1024)
+	// new code
+	int newWidth = 0;
+	int newHeight = 0;
+
+	if (!(inputFile >> newWidth >> newHeight) ||
+	newWidth < 1 || newWidth > 1024 ||
+	newHeight < 1 || newHeight > 1024)
 	{
 		std::cout << "\nInvalid image size.\n";
-		width = 0;
-		height = 0;
+		//width = 0;
+		//height = 0;
 		return false;
 	}
 
@@ -57,51 +61,71 @@ bool Image::load(const char file[])
 		if (!(inputFile >> maxVal) || maxVal != 255)
 		{
 			std::cout << "\nExpected a maximum channel value of 255.\n";
-			width = 0;
-			height = 0;
+			//width = 0;
+			//height = 0;
 			return false;
 		}
 	}
 
-	pixels = new Pixel*[height];
+	Pixel** newPixels = new Pixel*[newHeight];
 
-	for (int row = 0; row < height; row++)
+	for (int row = 0; row < newHeight; row++)
 	{
-		pixels[row] = new Pixel[width];
+		newPixels[row] = new Pixel[newWidth];
 	}
 
-	for (int row = 0; row < height; row++)
+	for (int row = 0; row < newHeight; row++)
 	{
-		for (int col = 0; col < width; col++)
+		for (int col = 0; col < newWidth; col++)
 		{
+			Pixel& pixel = newPixels[row][col];
+
 			if (strcmp(format, "P3") == 0)
 			{
-				inputFile >> pixels[row][col].red
-					  >> pixels[row][col].green
-					  >> pixels[row][col].blue;
+				inputFile >> pixel.red
+					  >> pixel.green
+					  >> pixel.blue;
 			}
 			else
 			{
 				int value;
-				inputFile >> value;
-
-				if (value == 0)
+				if (inputFile >> value)
 				{
-					pixels[row][col].red = 255;
-					pixels[row][col].green = 255;
-					pixels[row][col].blue = 255;
+					int shade = (value == 0) ? 255 : 0;
+					pixel.red = shade;
+					pixel.green = shade;
+					pixel. blue = shade;
 				}
-				else
-				{
-					pixels[row][col].red = 0;
-					pixels[row][col].green = 0;
-					pixels[row][col].blue = 0;
-				}
-
 			}
+
+			if (!inputFile)
+			{
+				std::cout << "\nMissing pixel data.\n";
+
+				for (int i = 0; i < newHeight; i++)
+				{
+					delete[] newPixels[i];
+				}
+				delete[] newPixels;
+
+				return false;
+
 		}
 	}
+}
+
 	
+	for (int row = 0; row < height; row++)
+	{
+		delete[] pixels[row];
+	}
+
+		delete[] pixels;
+
+		pixels = newPixels;
+		width = newWidth;
+		height = newHeight;
+
 	return true;
 }
 
