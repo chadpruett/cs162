@@ -1,0 +1,24 @@
+Assignment 2 Revision
+
+//Goal: After working with pointers and freeing nodes in my shuttle
+assignment, I went back to my Image class and looked at how it freed its
+pixel rows. I saw load() could reset height to zero even though the old
+rows were still allocated. Since the destructor uses height to decide how
+many rows to delete, I wanted a failed reload to leave the original 
+dimensions and pixels intact. 
+
+// Check 1:
+// Objective: Load a valid 2x2 image, then try to load a file with a width
+of 0 into the same Image object.
+// Result: Both versions rejected the second file. In the original version,
+the saved image changed from 2x2 to 0x0 and lost both rows of pixel data.
+In the revised version, diff reported that before.ppm and after.ppm were
+identical.
+
+// Check 2: 
+// Objective: Load a valid 2x2 image, then load a valid 1x3 image into
+the same Image object using the revised version 
+// Result: The second load succeeded. The output header showed 1x3, and
+the pixels were black, white, and black in that order. This confirmed the
+second load replaced the dimensions and pixel data. 
+

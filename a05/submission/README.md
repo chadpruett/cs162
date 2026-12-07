@@ -5,8 +5,8 @@ load.*
 
 Start with p1commented.cpp and test.ppm. Build and run in this directory:
 
-    g++ -std=c++17 -Wall -Wextra p1commented.cpp -o p1-demo
-    ./p1-demo
+    g++ -std=c++17 -Wall -Wextra main.cpp Image.cpp -o image_tool
+    ./image_tool
 
 The historical filename test.ppm contains a P1 (black-and-white) image.
 P1 uses 0 for white and 1 for black. The file's first token identifies its format.

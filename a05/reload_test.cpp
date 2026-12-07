@@ -11,15 +11,15 @@ int main()
 		return 1;
 	}
 
-	if (image.load("invalid_size.pbm"))
+	if (!image.load("replacement.pbm"))
 	{
-		std::cout << "Test failed. The image with invalid dimensions was accepted.\n";
+		std::cout << "Test failed. The valid replacement was rejected.\n";
 		return 1;
 	}
 
-	if (!image.write("after.ppm"))
+	if (!image.write("replacement.ppm"))
 	{
-		std::cout << "Could not save the image after the failed load.\n";
+		std::cout << "Could not save the replacement image.\n";
 		return 1;
 	}
 
