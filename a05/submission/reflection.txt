@@ -3,13 +3,14 @@
 I decided to revisit my Assignment 2 image class. The goal is to make
 Image::load() preserve the current image if a replacement file fails to
 load. I want the data to change only after the new image has been read
-successfully. 
+successfully. Kind of a boring revision but helpful nonetheless. My
+workload these past few weeks have been full.  
 
 1. What do you understand now that you didn't understand when you first
 wrote this program?
 
-Height tells the program how many pixel rows it owns and needs to delete.
-If I change heigh before freeing the old rows, the cleanup loop can use the
+That height tells the program how many pixel rows it owns and needs to delete.
+If I change height before freeing the old rows, the cleanup loop can use the
 wrong count. That is why I read the replacement into a temporary storage 
 and updated the image only after the entire load succeeds. 
 
